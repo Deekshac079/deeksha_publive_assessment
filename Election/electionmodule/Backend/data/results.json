@@ -1,0 +1,14 @@
+[
+  {
+    "candidateId": "cand_1",
+    "votes": 520000,
+    "lastElectionVotes": 480000,
+    "status": "LEADING"
+  },
+  {
+    "candidateId": "cand_2",
+    "votes": 310000,
+    "lastElectionVotes": 350000,
+    "status": "TRAILING"
+  }
+]

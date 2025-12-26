@@ -1,0 +1,42 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  margin: 0;
+}
+
+header {
+  background: #111;
+  color: #fff;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.live {
+  background: red;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+main {
+  max-width: 900px;
+  margin: 20px auto;
+}
+
+.card {
+  background: #fff;
+  padding: 16px;
+  margin-bottom: 16px;
+  border-radius: 6px;
+}
+
+.candidate {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.status {
+  font-weight: bold;
+}

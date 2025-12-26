@@ -1,0 +1,14 @@
+[
+  {
+    "id": "cand_1",
+    "name": "Narendra Modi",
+    "partyId": "party_1",
+    "constituencyId": "const_1"
+  },
+  {
+    "id": "cand_2",
+    "name": "Ajay Rai",
+    "partyId": "party_2",
+    "constituencyId": "const_1"
+  }
+]
