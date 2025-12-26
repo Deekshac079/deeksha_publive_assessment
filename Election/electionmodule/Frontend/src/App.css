@@ -36,47 +36,69 @@
     transform: rotate(360deg);
   }
 }
-
 body {
-  font-family: Arial, sans-serif;
-  background: #f4f6f8;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f5f6f7;
 }
 
-.container {
-  max-width: 1000px;
-  margin: auto;
+.election-wrapper {
+  max-width: 900px;
+  margin: 30px auto;
+  background: #fff;
   padding: 20px;
-  font-family: Arial, sans-serif;
+  border: 1px solid #ddd;
 }
 
-.updated {
-  color: gray;
-  font-size: 14px;
+.title {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 700;
+  color: #9c1c13;
 }
 
-.winner {
-  border: 2px solid;
-  padding: 12px;
-  margin: 20px 0;
-  background: #f9f9f9;
+.subtitle {
+  text-align: center;
   font-size: 18px;
+  margin-bottom: 20px;
 }
 
-table {
+.winner-banner {
+  border: 2px solid #ff9933;
+  padding: 12px;
+  margin: 15px 0 25px;
+  font-size: 18px;
+  text-align: center;
+  background: #fff7f0;
+}
+
+.result-table {
   width: 100%;
   border-collapse: collapse;
-  background: white;
 }
 
-th, td {
+.result-table th {
+  border-bottom: 2px solid #333;
   padding: 12px;
-  border: 1px solid #ddd;
-  text-align: center;
+  font-size: 16px;
 }
 
-th {
-  background: #111;
+.result-table td {
+  border-bottom: 1px solid #ddd;
+  padding: 12px;
+  text-align: center;
+  font-size: 16px;
+}
+
+.party-cell {
   color: white;
+  font-weight: bold;
+  padding: 12px;
+  text-align: left;
+}
+
+.highlight {
+  font-weight: bold;
+  font-size: 18px;
 }
 
 .up {
@@ -88,31 +110,30 @@ th {
   color: red;
   font-weight: bold;
 }
-.status-bar {
+.seat-summary {
+  margin: 20px 0;
+}
+
+.seat-grid {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.seat-card {
+  border: 2px solid;
+  padding: 10px 15px;
+  min-width: 120px;
+  text-align: center;
+  background: #fafafa;
+}
+
+.party-name {
+  display: block;
   font-weight: bold;
-  margin-bottom: 10px;
 }
 
-.live-dot {
-  width: 10px;
-  height: 10px;
-  background: red;
-  border-radius: 50%;
-  animation: blink 1s infinite;
+.seat-number {
+  font-size: 28px;
+  font-weight: bold;
 }
-
-@keyframes blink {
-  0% { opacity: 1; }
-  50% { opacity: 0.3; }
-  100% { opacity: 1; }
-}
-
-.refreshing {
-  margin-left: 10px;
-  color: gray;
-  font-size: 14px;
-}
-

@@ -1,6 +1,10 @@
-{
-  "id": "election_2024",
-  "name": "India General Election",
-  "year": 2024,
-  "status": "LIVE"
-}
+[
+  {
+    "id": 1,
+    "name": "State Assembly Election 2024",
+    "totalSeats": 90,
+    "majority": 46,
+    "previousYear": 2019,
+    "currentYear": 2024
+  }
+]

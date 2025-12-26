@@ -1,48 +1,57 @@
 const express = require("express");
 const cors = require("cors");
+const fs = require("fs");
+const path = require("path");
 
+// ✅ CREATE EXPRESS APP FIRST
 const app = express();
+
+// ✅ MIDDLEWARE
 app.use(cors());
+app.use(express.json());
 
-const election = require("./data/elections.json");
-const constituencies = require("./data/constituencies.json");
-const parties = require("./data/parties.json");
-const candidates = require("./data/candidates.json");
-const results = require("./data/results.json");
+// ✅ HELPER FUNCTION TO READ JSON FILES
+function readJSON(fileName) {
+  const filePath = path.join(__dirname, "data", fileName);
+  return JSON.parse(fs.readFileSync(filePath, "utf-8"));
+}
 
-app.get("/api/election/results", (req, res) => {
-  console.log("🔄 Live polling request received");
+// ✅ LIVE ELECTION RESULTS API
+app.get("/api/elections/live-results", (req, res) => {
+  try {
+    const elections = readJSON("elections.json");
+    const currentResults = readJSON("results.json");
+    const previousResults = readJSON("previousResults.json");
 
-  // simulate live vote updates
-  results.forEach(r => {
-    r.votes += Math.floor(Math.random() * 500);
-  });
+    const parties = currentResults.map((curr) => {
+      const prev =
+        previousResults.find(p => p.party === curr.party)?.seats || 0;
 
-  const response = {
-    election,
-    updatedAt: new Date().toISOString(),
-    constituencies: constituencies.map(consti => ({
-      ...consti,
-      candidates: candidates
-        .filter(c => c.constituencyId === consti.id)
-        .map(c => {
-            const result = results.find(r => r.candidateId === c.id);
-            const party = parties.find(p => p.id === c.partyId);
+      return {
+        party: curr.party,
+        previousSeats: prev,
+        currentSeats: curr.seats,
+        change: curr.seats - prev
+      };
+    });
 
-            return {
-            ...c,
-            party: party || {
-                name: "Independent",
-                color: "#999"
-            },
-            result
-            };
-        })
-    }))
-  };
-
-  res.json(response);
+    res.json({
+      electionName: elections[0].name,
+      totalSeats: elections[0].totalSeats,
+      majority: elections[0].majority,
+      lastUpdated: new Date().toLocaleTimeString(),
+      parties
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "API failed" });
+  }
 });
-app.listen(4000, () => {
-  console.log("✅ CMS API running at http://localhost:4000");
+
+
+
+// ✅ START SERVER
+const PORT = 5000;
+app.listen(PORT, () => {
+  console.log(`Backend running at http://localhost:${PORT}`);
 });

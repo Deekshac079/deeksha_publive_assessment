@@ -1,0 +1,6 @@
+[
+  { "party": "BJP", "seats": 30 },
+  { "party": "Congress", "seats": 25 },
+  { "party": "JD", "seats": 20 },
+  { "party": "Others", "seats": 15 }
+]

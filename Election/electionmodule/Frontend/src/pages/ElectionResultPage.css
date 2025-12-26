@@ -1,0 +1,75 @@
+.election-container {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #f7f7f7;
+}
+
+.election-title {
+  text-align: center;
+  color: #8b0000;
+  font-weight: bold;
+}
+
+.election-subtitle {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.result-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.result-table th {
+  padding: 12px;
+  border-bottom: 2px solid #ccc;
+  font-size: 16px;
+}
+
+.result-table td {
+  padding: 14px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+  font-size: 16px;
+}
+
+.party-cell {
+  color: #fff;
+  font-weight: bold;
+  text-align: left;
+  padding-left: 20px;
+}
+
+/* Party colors (like image) */
+.party-cell.bjp {
+  background-color: #f4a641;
+}
+
+.party-cell.congress {
+  background-color: #8ec9e8;
+}
+
+.party-cell.JD,
+.party-cell.jd {
+  background-color: #2e7d32;
+}
+
+.party-cell.others {
+  background-color: #7b241c;
+}
+
+.current {
+  font-weight: bold;
+}
+
+.positive {
+  color: green;
+  font-weight: bold;
+}
+
+.negative {
+  color: red;
+  font-weight: bold;
+}

@@ -1,8 +1,32 @@
 [
   {
     "id": "const_1",
-    "name": "Varanasi",
+    "name": "Mathura",
+    "state": "Uttar Pradesh",
+    "electionId": "election_2021"
+  },
+  {
+    "id": "const_1",
+    "name": "Aligarh",
+    "state": "Uttar Pradesh",
+    "electionId": "election_2022"
+  },
+  {
+    "id": "const_1",
+    "name": "Ayodhya",
+    "state": "Uttar Pradesh",
+    "electionId": "election_2023"
+  },
+  {
+    "id": "const_1",
+    "name": "Agra",
     "state": "Uttar Pradesh",
     "electionId": "election_2024"
+  },
+  {
+    "id": "const_1",
+    "name": "Noida",
+    "state": "Uttar Pradesh",
+    "electionId": "election_2025"
   }
 ]
